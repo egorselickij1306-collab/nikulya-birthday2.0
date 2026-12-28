@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С Новым годом, Никуля!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: #49384c;
+      font-family: "Nunito", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 33%, #fff8fb 0, transparent 44%),
+        linear-gradient(180deg, #fffdfd, #f8fbff 70%, #fff9fc);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      opacity: .5;
+      background-image:
+        radial-gradient(2px 2px at 22px 35px, #dbe7ef 98%, transparent),
+        radial-gradient(2px 2px at 108px 90px, #f5d8e5 98%, transparent);
+      background-size: 170px 150px, 230px 210px;
+    }
+
+    .page {
+      width: min(100%, 780px);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 24px 15px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 5px;
+      color: #9c6484;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 690px;
+      margin: 0 auto;
+      color: #d54d83;
+      font-family: "Caveat", "Brush Script MT", cursive;
+      font-size: clamp(2.7rem, 9vw, 5rem);
+      font-weight: 700;
+      line-height: .95;
+      text-shadow:
+        0 2px 0 #fff,
+        0 5px 0 rgba(255, 255, 255, .9),
+        2px 8px 18px rgba(171, 77, 121, .2);
+    }
+
+    h1 span {
+      display: inline-block;
+      color: #e76b97;
+      white-space: nowrap;
+    }
+
+    .intro {
+      max-width: 510px;
+      margin: 10px auto 0;
+      color: #88778d;
+      font-size: clamp(.9rem, 2.8vw, 1.02rem);
+      line-height: 1.5;
+    }
+
+    .scene {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 660px);
+      height: clamp(440px, 64svh, 690px);
+      min-height: 440px;
+      margin: 12px auto 17px;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, .4), transparent 55%),
+        linear-gradient(180deg, #f5faff, #eaf4fa 70%, #fff);
+      box-shadow: 0 18px 45px rgba(100, 116, 155, .09);
+    }
+
+    .scene canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .scene canvas:active {
+      cursor: grabbing;
+    }
+
+    .loading {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: max-content;
+      max-width: 88%;
+      padding: 12px 18px;
+      border: 1px solid #f1d8e5;
+      border-radius: 99px;
+      color: #81536c;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 8px 24px rgba(100, 80, 120, .1);
+      transform: translate(-50%, -50%);
+    }
+
+    .open-button {
+      position: relative;
+      isolation: isolate;
+      width: min(88%, 440px);
+      min-height: 91px;
+      padding: 16px 24px;
+      border: 3px solid #fff6fb;
+      border-radius: 31px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff91bf, #f83c7b 75%, #eb286c);
+      box-shadow:
+        0 8px 0 #b92158,
+        0 17px 30px rgba(224, 56, 116, .23),
+        inset 0 3px 8px rgba(255, 255, 255, .55);
+      font: inherit;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .17s ease, box-shadow .17s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .open-button::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 5px;
+      border: 2px solid rgba(255, 255, 255, .78);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .open-button span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 2px rgba(173, 38, 87, .2);
+    }
+
+    .open-button:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 11px 0 #b92158,
+        0 20px 34px rgba(224, 56, 116, .28),
+        inset 0 3px 8px rgba(255, 255, 255, .6);
+    }
+
+    .open-button:active {
+      transform: translateY(5px);
+      box-shadow:
+        0 3px 0 #b92158,
+        0 8px 15px rgba(224, 56, 116, .18),
+        inset 0 3px 8px rgba(255, 255, 255, .5);
+    }
+
+    .open-button:focus-visible {
+      outline: 3px solid #c15483;
+      outline-offset: 6px;
+    }
+
+    .announcement {
+      min-height: 1.5em;
+      margin: 17px 0 3px;
+      color: #a14f78;
+      font-size: .97rem;
+      font-weight: 800;
+    }
+
+    .hint {
+      margin: 0;
+      color: #a59aaa;
+      font-size: .77rem;
+    }
+
+    @media (max-width: 500px) {
+      .page {
+        padding: 20px 11px 28px;
+      }
+
+      .scene {
+        height: min(62svh, 550px);
+        min-height: 420px;
+        margin-top: 10px;
+        border-radius: 22px;
+      }
+
+      .open-button {
+        width: 90%;
+        min-height: 82px;
+        border-radius: 27px;
+      }
+
+      .open-button::before {
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">✧ новогоднее чудо из зимнего леса ✧</p>
+      <h1>С Новым годом, <span>Никуля!</span></h1>
+      <p class="intro">
+        Пусть Новый год принесёт тебе радость, исполнение желаний,
+        уютные моменты и много поводов улыбаться 💖
+      </p>
+    </header>
+
+    <section class="scene" id="scene" aria-label="Трёхмерная новогодняя открытка">
+      <div class="loading" id="loading">Готовим для тебя 3D-сюрприз…</div>
+    </section>
+
+    <button class="open-button" id="openButton" type="button" aria-pressed="false">
+      <span>Жмякай сюда))</span>
+    </button>
+
+    <p class="announcement" id="announcement" aria-live="polite">
+      Котик уже приготовил сюрприз ✨
+    </p>
+    <p class="hint">Потяни сцену пальцем или мышью, чтобы повернуть её</p>
+  </main>
+
+  <script type="module">
+    (async function startCard() {
+      const container = document.getElementById("scene");
+      const loading = document.getElementById("loading");
+      const button = document.getElementById("openButton");
+      const announcement = document.getElementById("announcement");
+
+      let THREE;
+
+      try {
+        THREE = await import(
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        );
+      } catch (error) {
+        loading.textContent =
+          "Не получилось загрузить 3D-сцену. Проверь подключение к интернету.";
+        return;
+      }
+
+      let renderer;
+
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true
+        });
+      } catch (error) {
+        loading.textContent = "Этот браузер не поддерживает WebGL.";
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xf2f8fc, 14, 30);
+
+      const world = new THREE.Group();
+      scene.add(world);
+
+      const camera = new THREE.OrthographicCamera(
+        -4, 4, 4, -4, 0.1, 80
+      );
+
+      const hemisphere = new THREE.HemisphereLight(
+        0xffffff,
+        0xa9bac2,
+        2.35
+      );
+      scene.add(hemisphere);
+
+      const keyLight = new THREE.DirectionalLight(0xfff4e9, 3.1);
+      keyLight.position.set(-4, 8, 7);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.left = -8;
+      keyLight.shadow.camera.right = 8;
+      keyLight.shadow.camera.top = 8;
+      keyLight.shadow.camera.bottom = -5;
+      keyLight.shadow.camera.near = 0.1;
+      keyLight.shadow.camera.far = 24;
+      keyLight.shadow.bias = -0.00025;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xd8efff, 1.4);
+      fillLight.position.set(5, 4, 3);
+      scene.add(fillLight);
+
+      const warmLight = new THREE.PointLight(0xffd9ca, 0.8, 10);
+      warmLight.position.set(-2, 3, 4);
+      scene.add(warmLight);
+
+      function makeMaterial(color, options = {}) {
+        return new THREE.MeshStandardMaterial({
+          color,
+          roughness: 0.72,
+          ...options
+        });
+      }
+
+      const sphereGeometry = new THREE.SphereGeometry(1, 32, 24);
+
+      function addMesh(
+        parent,
+        geometry,
+        meshMaterial,
+        position = [0, 0, 0],
+        scale = [1, 1, 1],
+        castShadow = true
+      ) {
+        const mesh = new THREE.Mesh(geometry, meshMaterial);
+        mesh.position.set(position[0], position[1], position[2]);
+        mesh.scale.set(scale[0], scale[1], scale[2]);
+        mesh.castShadow = castShadow;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      }
+
+      function addSphere(parent, meshMaterial, position, scale = [1, 1, 1]) {
+        return addMesh(
+          parent,
+          sphereGeometry,
+          meshMaterial,
+          position,
+          scale
+        );
+      }
+
+      function addTube(parent, points, radius, meshMaterial) {
+        const curve = new THREE.CatmullRomCurve3(
+          points.map(point => new THREE.Vector3(...point))
+        );
+
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(
+            curve,
+            Math.max(18, points.length * 10),
+            radius,
+            8,
+            false
+          ),
+          meshMaterial
+        );
+
+        tube.castShadow = true;
+        parent.add(tube);
+        return tube;
+      }
+
+      // Снег под лапками
+      const snowMaterial = makeMaterial(0xf5fbfd, { roughness: 0.98 });
+      const ground = addMesh(
+        world,
+        new THREE.PlaneGeometry(100, 100),
+        snowMaterial,
+        [0, -0.04, 0],
+        [1, 1, 1],
+        false
+      );
+      ground.rotation.x = -Math.PI / 2;
+
+      // Мягкое солнце и маленькие звёздочки
+      addSphere(
+        world,
+        new THREE.MeshBasicMaterial({ color: 0xfff1c4 }),
+        [-3.35, 4.55, -6],
+        [0.39, 0.39, 0.39]
+      );
+
+      const starPositions = [];
+
+      for (let i = 0; i < 70; i++) {
+        starPositions.push(
+          (Math.random() - 0.5) * 10,
+          3.15 + Math.random() * 2.8,
+          -5 - Math.random() * 3
+        );
+      }
+
+      const starGeometry = new THREE.BufferGeometry();
+      starGeometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(starPositions, 3)
+      );
+
+      const skyStars = new THREE.Points(
+        starGeometry,
+        new THREE.PointsMaterial({
+          color: 0xd3dfe8,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.7,
+          depthWrite: false
+        })
+      );
+      world.add(skyStars);
+
+      // Пастельные ели заснеженного леса
+      const trunkMaterial = makeMaterial(0x8a664f);
+      const pineBandMaterial = makeMaterial(0x478b82, { roughness: 0.85 });
+
+      function addSnowPine(x, z, size, color) {
+        const pine = new THREE.Group();
+        pine.position.set(x, 0, z);
+        pine.scale.setScalar(size);
+        world.add(pine);
+
+        addMesh(
+          pine,
+          new THREE.CylinderGeometry(0.08, 0.13, 0.5, 10),
+          trunkMaterial,
+          [0, 0.25, 0],
+          [1, 1, 1],
+          false
+        );
+
+        const iceMaterial = makeMaterial(color, { roughness: 0.9 });
+        const layers = [
+          { radius: 0.86, height: 1.75, y: 0.96 },
+          { radius: 0.64, height: 1.48, y: 1.82 },
+          { radius: 0.43, height: 1.23, y: 2.56 }
+        ];
+
+        for (const layer of layers) {
+          addMesh(
+            pine,
+            new THREE.ConeGeometry(layer.radius, layer.height, 9),
+            iceMaterial,
+            [0, layer.y, 0],
+            [1, 1, 1],
+            false
+          );
+
+          const ringY = layer.y - layer.height / 2 + 0.27;
+          const ringRadius =
+            layer.radius * (1 - 0.27 / layer.height) + 0.025;
+
+          const greenBand = addMesh(
+            pine,
+            new THREE.TorusGeometry(ringRadius, 0.055, 8, 24),
+            pineBandMaterial,
+            [0, ringY, 0],
+            [1, 1, 1],
+            false
+          );
+          greenBand.rotation.x = Math.PI / 2;
+
+          const snowLine = addMesh(
+            pine,
+            new THREE.TorusGeometry(ringRadius + 0.025, 0.024, 7, 24),
+            snowMaterial,
+            [0, ringY + 0.07, 0],
+            [1, 1, 1],
+            false
+          );
+          snowLine.rotation.x = Math.PI / 2;
+        }
+      }
+
+      addSnowPine(-3.15, -3.4, 1.28, 0xc9d9ed);
+      addSnowPine(-2.24, -4.2, 1.05, 0xdce8f4);
+      addSnowPine(-1.2, -4.6, 0.76, 0xc2d4eb);
+      addSnowPine(0.8, -4.7, 0.82, 0xd5e3f1);
+      addSnowPine(2.72, -4.0, 1.05, 0xc6d9ec);
+      addSnowPine(3.55, -3.1, 1.2, 0xdce8f4);
+
+      // Главная праздничная ёлка
+      const tree = new THREE.Group();
+      tree.position.set(1.48, 0, -1.62);
+      tree.scale.setScalar(0.96);
+      world.add(tree);
+
+      addMesh(
+        tree,
+        new THREE.CylinderGeometry(0.13, 0.19, 0.6, 12),
+        trunkMaterial,
+        [0, 0.3, 0]
+      );
+
+      const treeGreen1 = makeMaterial(0x167451, { roughness: 0.83 });
+      const treeGreen2 = makeMaterial(0x0f6548, { roughness: 0.83 });
+      const treeGreen3 = makeMaterial(0x0d533f, { roughness: 0.83 });
+
+      addMesh(
+        tree,
+        new THREE.ConeGeometry(0.91, 1.58, 12),
+        treeGreen1,
+        [0, 0.96, 0]
+      );
+
+      addMesh(
+        tree,
+        new THREE.ConeGeometry(0.68, 1.38, 12),
+        treeGreen2,
+        [0, 1.82, 0]
+      );
+
+      addMesh(
+        tree,
+        new THREE.ConeGeometry(0.46, 1.18, 12),
+        treeGreen3,
+        [0, 2.52, 0]
+      );
+
+      const treeSnow = makeMaterial(0xf3fbf8, { roughness: 0.84 });
+
+      [
+        [0.66, 0.52],
+        [0.48, 1.32],
+        [0.30, 2.05]
+      ].forEach(([radius, y]) => {
+        const snowRim = addMesh(
+          tree,
+          new THREE.TorusGeometry(radius, 0.045, 8, 32),
+          treeSnow,
+          [0, y, 0],
+          [1, 1, 1],
+          false
+        );
+        snowRim.rotation.x = Math.PI / 2;
+      });
+
+      // Золотая спираль гирлянды
+      const garlandPoints = [];
+
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100;
+        const radius = 0.84 * (1 - t) + 0.035;
+        const angle = t * Math.PI * 5;
+
+        garlandPoints.push(
+          new THREE.Vector3(
+            Math.cos(angle) * radius,
+            0.28 + t * 2.78,
+            Math.sin(angle) * radius
+          )
+        );
+      }
+
+      const garlandCurve = new THREE.CatmullRomCurve3(garlandPoints);
+
+      tree.add(
+        new THREE.Mesh(
+          new THREE.TubeGeometry(garlandCurve, 150, 0.013, 6, false),
+          makeMaterial(0xe8bd63, {
+            metalness: 0.48,
+            roughness: 0.36,
+            emissive: 0x5b3c12,
+            emissiveIntensity: 0.25
+          })
+        )
+      );
+
+      const bulbMaterials = [
+        makeMaterial(0xffdf86, {
+          emissive: 0xffbf53,
+          emissiveIntensity: 1.2
+        }),
+        makeMaterial(0xff9eb5, {
+          emissive: 0xff668e,
+          emissiveIntensity: 1.1
+        }),
+        makeMaterial(0xa4e7f4, {
+          emissive: 0x54c8df,
+          emissiveIntensity: 1.1
+        })
+      ];
+
+      for (let i = 0; i < 30; i++) {
+        const t = (i + 0.5) / 30;
+        const radius = 0.84 * (1 - t) + 0.035;
+        const angle = t * Math.PI * 5;
+        const bulbMaterial = bulbMaterials[i % bulbMaterials.length];
+
+        addSphere(
+          tree,
+          bulbMaterial,
+          [
+            Math.cos(angle) * radius,
+            0.28 + t * 2.78,
+            Math.sin(angle) * radius
+          ],
+          [0.043, 0.043, 0.043]
+        );
+      }
+
+      const redBauble = makeMaterial(0xe84e66, {
+        metalness: 0.25,
+        roughness: 0.28
+      });
+
+      const goldBauble = makeMaterial(0xffd064, {
+        metalness: 0.38,
+        roughness: 0.25
+      });
+
+      const blueBauble = makeMaterial(0x76d1dc, {
+        metalness: 0.22,
+        roughness: 0.28
+      });
+
+      [
+        [-0.56, 0.78, 0.51, redBauble],
+        [0.45, 0.97, 0.52, goldBauble],
+        [-0.32, 1.43, 0.51, blueBauble],
+        [0.42, 1.66, 0.42, redBauble],
+        [-0.24, 2.02, 0.34, goldBauble],
+        [0.20, 2.34, 0.25, blueBauble],
+        [-0.08, 2.63, 0.17, redBauble]
+      ].forEach(([x, y, z, baubleMaterial]) => {
+        addSphere(
+          tree,
+          baubleMaterial,
+          [x, y, z],
+          [0.095, 0.095, 0.095]
+        );
+      });
+
+      const starShape = new THREE.Shape();
+
+      for (let i = 0; i < 10; i++) {
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+        const radius = i % 2 === 0 ? 0.29 : 0.13;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        if (i === 0) {
+          starShape.moveTo(x, y);
+        } else {
+          starShape.lineTo(x, y);
+        }
+      }
+
+      starShape.closePath();
+
+      const treeStar = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(starShape, {
+          depth: 0.12,
+          bevelEnabled: true,
+          bevelThickness: 0.025,
+          bevelSize: 0.02,
+          bevelSegments: 2,
+          steps: 1
+        }),
+        makeMaterial(0xffd26e, {
+          metalness: 0.4,
+          roughness: 0.25,
+          emissive: 0x80520d,
+          emissiveIntensity: 0.4
+        })
+      );
+
+      treeStar.position.set(0, 3.28, 0.08);
+      treeStar.castShadow = true;
+      tree.add(treeStar);
+
+      const treeGlow = new THREE.PointLight(0xffd783, 1.1, 4);
+      treeGlow.position.set(0, 3.2, 0.5);
+      tree.add(treeGlow);
+
+      // Подарки у ёлки
+      function addGift(x, z, boxColor, size) {
+        const gift = new THREE.Group();
+        gift.position.set(x, 0, z);
+        gift.scale.setScalar(size);
+        world.add(gift);
+
+        const boxMaterial = makeMaterial(boxColor, { roughness: 0.52 });
+        const ribbonMaterial = makeMaterial(0xffe18c, {
+          metalness: 0.24,
+          roughness: 0.38
+        });
+
+        addMesh(
+          gift,
+          new THREE.BoxGeometry(0.52, 0.39, 0.45),
+          boxMaterial,
+          [0, 0.195, 0]
+        );
+
+        addMesh(
+          gift,
+          new THREE.BoxGeometry(0.085, 0.405, 0.47),
+          ribbonMaterial,
+          [0, 0.2, 0]
+        );
+
+        addMesh(
+          gift,
+          new THREE.BoxGeometry(0.54, 0.065, 0.47),
+          ribbonMaterial,
+          [0, 0.38, 0]
+        );
+
+        const bowLeft = addMesh(
+          gift,
+          new THREE.TorusGeometry(0.085, 0.022, 7, 16),
+          ribbonMaterial,
+          [-0.075, 0.48, 0.03]
+        );
+        bowLeft.rotation.z = 0.45;
+
+        const bowRight = addMesh(
+          gift,
+          new THREE.TorusGeometry(0.085, 0.022, 7, 16),
+          ribbonMaterial,
+          [0.075, 0.48, 0.03]
+        );
+        bowRight.rotation.z = -0.45;
+      }
+
+      addGift(-1.48, 0.72, 0xf28db2, 0.82);
+      addGift(1.55, 0.62, 0x8acfc2, 0.72);
+
+      // Котик
+      const cat = new THREE.Group();
+      cat.position.set(0, 0, 0.62);
+      world.add(cat);
+
+      const orange = makeMaterial(0xe99349, { roughness: 0.67 });
+      const orangeLight = makeMaterial(0xffc578, { roughness: 0.68 });
+      const cream = makeMaterial(0xfff2df, { roughness: 0.84 });
+      const pink = makeMaterial(0xe98498, { roughness: 0.55 });
+      const darkBrown = makeMaterial(0x362932, { roughness: 0.34 });
+      const whiskerColor = makeMaterial(0x715648, { roughness: 0.9 });
+
+      // Загнутый хвост позади тела
+      const tailPivot = new THREE.Group();
+      tailPivot.position.set(0.55, 0.76, -0.25);
+      cat.add(tailPivot);
+
+      addTube(
+        tailPivot,
+        [
+          [0, 0, 0],
+          [0.36, 0.05, 0],
+          [0.69, 0.34, 0.04],
+          [0.69, 0.72, 0.07],
+          [0.43, 0.9, 0.08]
+        ],
+        0.13,
+        orange
+      );
+
+      // Тельце и светлая грудка
+      addSphere(cat, orange, [0, 1.1, 0], [0.75, 0.98, 0.58]);
+      addSphere(cat, cream, [0, 1.14, 0.49], [0.45, 0.69, 0.19]);
+
+      // Лапки и пальчики
+      addSphere(cat, orangeLight, [-0.39, 0.24, 0.13], [0.32, 0.24, 0.39]);
+      addSphere(cat, orangeLight, [0.39, 0.24, 0.13], [0.32, 0.24, 0.39]);
+
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 3; i++) {
+          addSphere(
+            cat,
+            cream,
+            [side * 0.39 + (i - 1) * 0.12, 0.19, 0.495],
+            [0.035, 0.045, 0.018]
+          );
+        }
+      }
+
+      // Шарфик
+      const scarfRing = addMesh(
+        cat,
+        new THREE.TorusGeometry(0.55, 0.12, 12, 36),
+        makeMaterial(0xe94470, { roughness: 0.55 }),
+        [0, 1.96, 0.02]
+      );
+      scarfRing.rotation.x = Math.PI / 2;
+
+      const scarfTail = addMesh(
+        cat,
+        new THREE.CapsuleGeometry(0.12, 0.49, 5, 12),
+        makeMaterial(0xec4c77, { roughness: 0.58 }),
+        [-0.31, 1.57, 0.51]
+      );
+      scarfTail.rotation.z = 0.16;
+
+      addTube(
+        cat,
+        [
+          [-0.43, 1.42, 0.59],
+          [-0.31, 1.4, 0.62],
+          [-0.19, 1.42, 0.59]
+        ],
+        0.025,
+        cream
+      );
+
+      addTube(
+        cat,
+        [
+          [-0.43, 1.62, 0.59],
+          [-0.31, 1.6, 0.62],
+          [-0.19, 1.62, 0.59]
+        ],
+        0.025,
+        cream
+      );
+
+      // Голова
+      addSphere(cat, orange, [0, 2.53, 0.05], [0.86, 0.77, 0.67]);
+
+      // Ушки
+      const leftEar = addMesh(
+        cat,
+        new THREE.ConeGeometry(0.31, 0.69, 4),
+        orange,
+        [-0.55, 3.05, 0.04]
+      );
+      leftEar.rotation.z = 0.12;
+
+      const rightEar = addMesh(
+        cat,
+        new THREE.ConeGeometry(0.31, 0.69, 4),
+        orange,
+        [0.55, 3.05, 0.04]
+      );
+      rightEar.rotation.z = -0.12;
+
+      const leftInnerEar = addMesh(
+        cat,
+        new THREE.ConeGeometry(0.16, 0.40, 4),
+        pink,
+        [-0.55, 3.06, 0.23]
+      );
+      leftInnerEar.rotation.z = 0.12;
+
+      const rightInnerEar = addMesh(
+        cat,
+        new THREE.ConeGeometry(0.16, 0.40, 4),
+        pink,
+        [0.55, 3.06, 0.23]
+      );
+      rightInnerEar.rotation.z = -0.12;
+
+      // Глазки и блики
+      const leftEye = addSphere(
+        cat,
+        darkBrown,
+        [-0.29, 2.63, 0.655],
+        [0.115, 0.15, 0.067]
+      );
+
+      const rightEye = addSphere(
+        cat,
+        darkBrown,
+        [0.29, 2.63, 0.655],
+        [0.115, 0.15, 0.067]
+      );
+
+      const eyeGlintMaterial = new THREE.MeshBasicMaterial({
+        color: 0xffffff
+      });
+
+      const leftEyeGlint = addSphere(
+        cat,
+        eyeGlintMaterial,
+        [-0.319, 2.68, 0.713],
+        [0.032, 0.039, 0.018]
+      );
+
+      const rightEyeGlint = addSphere(
+        cat,
+        eyeGlintMaterial,
+        [0.261, 2.68, 0.713],
+        [0.032, 0.039, 0.018]
+      );
+
+      const leftTinyGlint = addSphere(
+        cat,
+        eyeGlintMaterial,
+        [-0.27, 2.585, 0.715],
+        [0.014, 0.017, 0.01]
+      );
+
+      const rightTinyGlint = addSphere(
+        cat,
+        eyeGlintMaterial,
+        [0.31, 2.585, 0.715],
+        [0.014, 0.017, 0.01]
+      );
+
+      const catEyePairs = [
+        { eye: leftEye, glints: [leftEyeGlint, leftTinyGlint] },
+        { eye: rightEye, glints: [rightEyeGlint, rightTinyGlint] }
+      ];
+
+      catEyePairs.forEach(({ eye, glints }) => {
+        eye.userData.openScaleY = eye.scale.y;
+
+        glints.forEach(glint => {
+          glint.userData.openScaleY = glint.scale.y;
+        });
+      });
+
+      // Румянец
+      const blushMaterial = new THREE.MeshStandardMaterial({
+        color: 0xf1889a,
+        roughness: 0.85,
+        transparent: true,
+        opacity: 0.48
+      });
+
+      addSphere(cat, blushMaterial, [-0.52, 2.32, 0.56], [0.15, 0.075, 0.035]);
+      addSphere(cat, blushMaterial, [0.52, 2.32, 0.56], [0.15, 0.075, 0.035]);
+
+      // Светлая мордочка
+      addSphere(cat, cream, [-0.14, 2.34, 0.66], [0.23, 0.16, 0.15]);
+      addSphere(cat, cream, [0.14, 2.34, 0.66], [0.23, 0.16, 0.15]);
+
+      // Носик и улыбка
+      addSphere(cat, pink, [0, 2.43, 0.815], [0.08, 0.058, 0.045]);
+
+      addTube(
+        cat,
+        [[0, 2.39, 0.81], [0, 2.31, 0.82], [-0.075, 2.285, 0.8]],
+        0.015,
+        darkBrown
+      );
+
+      addTube(
+        cat,
+        [[0, 2.31, 0.82], [0.075, 2.285, 0.8]],
+        0.015,
+        darkBrown
+      );
+
+      // Усики
+      [
+        [[-0.3, 2.36, 0.68], [-0.55, 2.41, 0.62], [-0.84, 2.44, 0.51]],
+        [[-0.31, 2.32, 0.68], [-0.59, 2.32, 0.61], [-0.88, 2.31, 0.51]],
+        [[-0.3, 2.28, 0.68], [-0.56, 2.23, 0.61], [-0.82, 2.18, 0.51]],
+        [[0.3, 2.36, 0.68], [0.55, 2.41, 0.62], [0.84, 2.44, 0.51]],
+        [[0.31, 2.32, 0.68], [0.59, 2.32, 0.61], [0.88, 2.31, 0.51]],
+        [[0.3, 2.28, 0.68], [0.56, 2.23, 0.61], [0.82, 2.18, 0.51]]
+      ].forEach(points => addTube(cat, points, 0.009, whiskerColor));
+
+      // Полосочки на лбу
+      const foreheadStripe = makeMaterial(0xa95d34, { roughness: 0.9 });
+
+      [
+        [[-0.31, 2.91, 0.51], [-0.29, 3.02, 0.55], [-0.24, 3.09, 0.53]],
+        [[-0.04, 2.96, 0.65], [0, 3.09, 0.66], [0.04, 3.17, 0.61]],
+        [[0.31, 2.91, 0.51], [0.29, 3.02, 0.55], [0.24, 3.09, 0.53]]
+      ].forEach(points => addTube(cat, points, 0.035, foreheadStripe));
+
+      // Новогодняя шапочка
+      const hat = new THREE.Group();
+      cat.add(hat);
+
+      const hatBrim = addMesh(
+        hat,
+        new THREE.TorusGeometry(0.59, 0.105, 12, 36),
+        cream,
+        [0, 3.13, 0.04]
+      );
+      hatBrim.rotation.x = Math.PI / 2;
+
+      const hatCone = addMesh(
+        hat,
+        new THREE.ConeGeometry(0.55, 0.98, 28),
+        makeMaterial(0xd93855, { roughness: 0.56 }),
+        [0.07, 3.61, 0.02]
+      );
+      hatCone.rotation.z = -0.2;
+
+      addSphere(hat, cream, [0.24, 4.12, 0.03], [0.17, 0.17, 0.17]);
+
+      // Мандарин
+      function makeMandarin() {
+        const group = new THREE.Group();
+
+        addSphere(
+          group,
+          makeMaterial(0xf47c21, { roughness: 0.54 }),
+          [0, 0, 0],
+          [0.23, 0.22, 0.22]
+        );
+
+        addMesh(
+          group,
+          new THREE.CylinderGeometry(0.018, 0.027, 0.075, 8),
+          trunkMaterial,
+          [0, 0.22, 0],
+          [1, 1, 1],
+          false
+        );
+
+        const leaf = addSphere(
+          group,
+          makeMaterial(0x62a44b, { roughness: 0.75 }),
+          [0.075, 0.24, 0],
+          [0.12, 0.045, 0.055]
+        );
+        leaf.rotation.z = 0.4;
+
+        return group;
+      }
+
+      // Бутылочка с новогодней этикеткой
+      function makeBottle() {
+        const group = new THREE.Group();
+
+        const profile = [
+          new THREE.Vector2(0, 0),
+          new THREE.Vector2(0.17, 0),
+          new THREE.Vector2(0.22, 0.05),
+          new THREE.Vector2(0.22, 0.39),
+          new THREE.Vector2(0.19, 0.5),
+          new THREE.Vector2(0.105, 0.59),
+          new THREE.Vector2(0.09, 0.65),
+          new THREE.Vector2(0.09, 0.85),
+          new THREE.Vector2(0.074, 0.89),
+          new THREE.Vector2(0, 0.89)
+        ];
+
+        addMesh(
+          group,
+          new THREE.LatheGeometry(profile, 28),
+          makeMaterial(0x15513b, {
+            metalness: 0.15,
+            roughness: 0.3
+          }),
+          [0, 0, 0]
+        );
+
+        addMesh(
+          group,
+          new THREE.CylinderGeometry(0.094, 0.094, 0.13, 20),
+          makeMaterial(0xd7a444, { metalness: 0.35, roughness: 0.34 }),
+          [0, 0.83, 0]
+        );
+
+        addMesh(
+          group,
+          new THREE.CylinderGeometry(0.085, 0.085, 0.15, 20),
+          makeMaterial(0xf0cb73, { metalness: 0.3, roughness: 0.35 }),
+          [0, 0.96, 0]
+        );
+
+        const labelCanvas = document.createElement("canvas");
+        labelCanvas.width = 256;
+        labelCanvas.height = 128;
+
+        const context = labelCanvas.getContext("2d");
+        context.fillStyle = "#fff0c6";
+        context.fillRect(0, 0, 256, 128);
+        context.strokeStyle = "#c29a54";
+        context.lineWidth = 7;
+        context.strokeRect(7, 7, 242, 114);
+        context.fillStyle = "#644b2d";
+        context.textAlign = "center";
+        context.font = "bold 23px sans-serif";
+        context.fillText("С НОВЫМ ГОДОМ", 128, 53);
+        context.font = "bold 25px sans-serif";
+        context.fillText("НИКУЛЯ!", 128, 88);
+
+        const labelTexture = new THREE.CanvasTexture(labelCanvas);
+        labelTexture.colorSpace = THREE.SRGBColorSpace;
+
+        const label = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.3, 0.17),
+          new THREE.MeshBasicMaterial({ map: labelTexture })
+        );
+        label.position.set(0, 0.29, 0.222);
+        group.add(label);
+
+        return group;
+      }
+
+      // Ручки котика
+      function makeArm(side) {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.59, 1.84, 0.35);
+        cat.add(arm);
+
+        addMesh(
+          arm,
+          new THREE.CapsuleGeometry(0.16, 0.4, 6, 14),
+          orange,
+          [0, -0.34, 0]
+        );
+
+        const cuff = addMesh(
+          arm,
+          new THREE.TorusGeometry(0.15, 0.045, 8, 22),
+          cream,
+          [0, -0.57, 0]
+        );
+        cuff.rotation.x = Math.PI / 2;
+
+        addSphere(
+          arm,
+          orangeLight,
+          [0, -0.72, 0.04],
+          [0.21, 0.18, 0.2]
+        );
+
+        return arm;
+      }
+
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+
+      leftArm.rotation.z = -0.82;
+      rightArm.rotation.z = 0.82;
+
+      const mandarin = makeMandarin();
+      mandarin.position.set(0, -0.82, 0.24);
+      mandarin.visible = false;
+      leftArm.add(mandarin);
+
+      const bottle = makeBottle();
+      bottle.position.set(0, -0.82, 0.23);
+      bottle.visible = false;
+      rightArm.add(bottle);
+
+      // Парящие объёмные сердечки
+      const heartShape = new THREE.Shape();
+      heartShape.moveTo(0, -0.43);
+      heartShape.bezierCurveTo(-0.18, -0.27, -0.68, 0.02, -0.62, 0.35);
+      heartShape.bezierCurveTo(-0.56, 0.69, -0.12, 0.68, 0, 0.35);
+      heartShape.bezierCurveTo(0.12, 0.68, 0.56, 0.69, 0.62, 0.35);
+      heartShape.bezierCurveTo(0.68, 0.02, 0.18, -0.27, 0, -0.43);
+
+      const heartGeometry = new THREE.ExtrudeGeometry(heartShape, {
+        depth: 0.11,
+        bevelEnabled: true,
+        bevelThickness: 0.035,
+        bevelSize: 0.025,
+        bevelSegments: 3,
+        steps: 1
+      });
+
+      const floatingHearts = [];
+
+      function addHeart(x, y, z, size, color, phase) {
+        const heart = addMesh(
+          world,
+          heartGeometry,
+          makeMaterial(color, {
+            roughness: 0.3,
+            metalness: 0.08,
+            emissive: color,
+            emissiveIntensity: 0.08
+          }),
+          [x, y, z],
+          [size, size, size],
+          false
+        );
+
+        heart.userData.baseY = y;
+        heart.userData.phase = phase;
+        floatingHearts.push(heart);
+      }
+
+      addHeart(-1.68, 4.22, 0.65, 0.46, 0xf276a8, 0);
+      addHeart(1.86, 4.45, 0.4, 0.34, 0xf7a3c3, 1.7);
+      addHeart(-1.95, 3.37, 0.35, 0.23, 0xf5bed3, 3.1);
+
+      // Падающий снег
+      const snowCount = 390;
+      const snowPositions = new Float32Array(snowCount * 3);
+      const snowSpeeds = new Float32Array(snowCount);
+
+      for (let i = 0; i < snowCount; i++) {
+        const index = i * 3;
+        snowPositions[index] = (Math.random() - 0.5) * 10;
+        snowPositions[index + 1] = Math.random() * 6.5;
+        snowPositions[index + 2] = (Math.random() - 0.5) * 7;
+        snowSpeeds[i] = 0.45 + Math.random() * 0.9;
+      }
+
+      const snowGeometry = new THREE.BufferGeometry();
+      snowGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(snowPositions, 3)
+      );
+
+      const fallingSnow = new THREE.Points(
+        snowGeometry,
+        new THREE.PointsMaterial({
+          color: 0xe5f0f4,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false
+        })
+      );
+      world.add(fallingSnow);
+
+      // Конфетти
+      const confettiGeometry = new THREE.BoxGeometry(0.055, 0.095, 0.035);
+      const confettiMaterials = [
+        makeMaterial(0xff78a8, { roughness: 0.5 }),
+        makeMaterial(0xffd36e, { roughness: 0.5 }),
+        makeMaterial(0x8ddbc8, { roughness: 0.5 }),
+        makeMaterial(0xb39bf5, { roughness: 0.5 }),
+        makeMaterial(0xffffff, { roughness: 0.5 })
+      ];
+
+      const confetti = [];
+
+      for (let i = 0; i < 52; i++) {
+        const piece = addMesh(
+          world,
+          confettiGeometry,
+          confettiMaterials[i % confettiMaterials.length],
+          [0, -20, 0],
+          [1, 1, 1],
+          false
+        );
+
+        piece.visible = false;
+
+        confetti.push({
+          mesh: piece,
+          velocity: new THREE.Vector3(),
+          spin: new THREE.Vector3(),
+          life: 0
+        });
+      }
+
+      function burstConfetti() {
+        for (const piece of confetti) {
+          piece.mesh.visible = true;
+          piece.mesh.position.set(
+            (Math.random() - 0.5) * 1.8,
+            2.45 + Math.random() * 1.15,
+            1.15 + Math.random() * 0.6
+          );
+
+          piece.velocity.set(
+            (Math.random() - 0.5) * 3.5,
+            1.2 + Math.random() * 3.3,
+            (Math.random() - 0.5) * 1.5
+          );
+
+          piece.spin.set(
+            (Math.random() - 0.5) * 9,
+            (Math.random() - 0.5) * 9,
+            (Math.random() - 0.5) * 9
+          );
+
+          piece.life = 2.4 + Math.random() * 1.1;
+        }
+      }
+
+      // Подгоняем сцену под размер окна
+      function resize() {
+        const rect = container.getBoundingClientRect();
+        const width = Math.max(1, rect.width);
+        const height = Math.max(1, rect.height);
+        const aspect = width / height;
+        const viewHeight = 6.8;
+        const viewWidth = viewHeight * aspect;
+
+        camera.left = -viewWidth / 2;
+        camera.right = viewWidth / 2;
+        camera.top = viewHeight / 2;
+        camera.bottom = -viewHeight / 2;
+        camera.near = 0.1;
+        camera.far = 80;
+        camera.position.set(0, 3.7, 12);
+        camera.lookAt(0, 2.05, 0);
+        camera.updateProjectionMatrix();
+
+        const sceneScale = aspect < 1.15
+          ? Math.max(0.7, aspect / 1.15)
+          : 1;
+
+        world.scale.setScalar(sceneScale);
+        renderer.setSize(width, height, false);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(resize).observe(container);
+      }
+
+      // Сцену можно повернуть перетаскиванием
+      let dragging = false;
+      let dragStartX = 0;
+      let rotationStart = 0;
+
+      renderer.domElement.title = "Потяни, чтобы повернуть 3D-сцену";
+
+      renderer.domElement.addEventListener("pointerdown", event => {
+        dragging = true;
+        dragStartX = event.clientX;
+        rotationStart = world.rotation.y;
+        renderer.domElement.setPointerCapture(event.pointerId);
+      });
+
+      renderer.domElement.addEventListener("pointermove", event => {
+        if (!dragging) return;
+
+        world.rotation.y = THREE.MathUtils.clamp(
+          rotationStart + (event.clientX - dragStartX) * 0.004,
+          -0.58,
+          0.58
+        );
+      });
+
+      function stopDragging() {
+        dragging = false;
+      }
+
+      renderer.domElement.addEventListener("pointerup", stopDragging);
+      renderer.domElement.addEventListener("pointercancel", stopDragging);
+
+      // Оригинальная новогодняя мелодия с колокольчиками
+      let audioContext;
+      let activeMusicBus = null;
+
+      function playNewYearJingle() {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        try {
+          if (!audioContext || audioContext.state === "closed") {
+            audioContext = new AudioContextClass();
+          }
+
+          function scheduleMusic() {
+            const ctx = audioContext;
+            const now = ctx.currentTime;
+
+            if (activeMusicBus) {
+              activeMusicBus.gain.cancelScheduledValues(now);
+              activeMusicBus.gain.setTargetAtTime(0.0001, now, 0.06);
+
+              const oldBus = activeMusicBus;
+              setTimeout(() => oldBus.disconnect(), 500);
+            }
+
+            const musicBus = ctx.createGain();
+            musicBus.gain.setValueAtTime(0.0001, now);
+            musicBus.gain.linearRampToValueAtTime(0.55, now + 0.08);
+            musicBus.connect(ctx.destination);
+            activeMusicBus = musicBus;
+
+            const start = now + 0.05;
+            const beat = 60 / 112;
+
+            function bell(frequency, at, duration, volume = 0.055) {
+              const partials = [
+                [1, 0.8],
+                [2.76, 0.18],
+                [4.07, 0.06]
+              ];
+
+              for (const [multiple, strength] of partials) {
+                const oscillator = ctx.createOscillator();
+                const envelope = ctx.createGain();
+
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(
+                  frequency * multiple,
+                  at
+                );
+
+                envelope.gain.setValueAtTime(0.0001, at);
+                envelope.gain.exponentialRampToValueAtTime(
+                  Math.max(0.0002, volume * strength),
+                  at + 0.012
+                );
+                envelope.gain.exponentialRampToValueAtTime(
+                  0.0001,
+                  at + duration
+                );
+
+                oscillator.connect(envelope);
+                envelope.connect(musicBus);
+                oscillator.start(at);
+                oscillator.stop(at + duration + 0.03);
+              }
+            }
+
+            function softNote(frequency, at, duration, volume = 0.01) {
+              const oscillator = ctx.createOscillator();
+              const envelope = ctx.createGain();
+
+              oscillator.type = "triangle";
+              oscillator.frequency.setValueAtTime(frequency, at);
+
+              envelope.gain.setValueAtTime(0.0001, at);
+              envelope.gain.linearRampToValueAtTime(
+                volume,
+                at + 0.07
+              );
+              envelope.gain.setValueAtTime(
+                volume * 0.65,
+                at + duration * 0.65
+              );
+              envelope.gain.exponentialRampToValueAtTime(
+                0.0001,
+                at + duration
+              );
+
+              oscillator.connect(envelope);
+              envelope.connect(musicBus);
+              oscillator.start(at);
+              oscillator.stop(at + duration + 0.03);
+            }
+
+            const melody = [
+              [783.99, 0, 0.7],
+              [987.77, 1, 0.45],
+              [1174.66, 2, 0.8],
+              [987.77, 3.5, 0.45],
+              [880.00, 4.5, 0.45],
+              [783.99, 5.5, 0.8],
+              [659.25, 7, 0.45],
+              [783.99, 8, 0.45],
+              [880.00, 9, 0.45],
+              [987.77, 10, 0.8],
+              [1174.66, 11.5, 0.45],
+              [1046.50, 12.5, 0.45],
+              [987.77, 13.5, 0.45],
+              [880.00, 14.5, 0.45],
+              [783.99, 15.5, 0.8],
+              [659.25, 17, 0.45],
+              [783.99, 18, 0.45],
+              [987.77, 19, 0.8],
+              [1174.66, 20.5, 1.15]
+            ];
+
+            melody.forEach(([frequency, beatPosition, duration]) => {
+              bell(
+                frequency,
+                start + beat * beatPosition,
+                beat * duration,
+                0.06
+              );
+            });
+
+            const chords = [
+              [0, [196.00, 246.94, 293.66]],
+              [4, [146.83, 185.00, 220.00]],
+              [8, [164.81, 196.00, 246.94]],
+              [12, [146.83, 185.00, 220.00]],
+              [16, [196.00, 246.94, 293.66]]
+            ];
+
+            chords.forEach(([beatPosition, notes]) => {
+              notes.forEach(frequency => {
+                softNote(
+                  frequency,
+                  start + beat * beatPosition,
+                  beat * 3.5,
+                  0.008
+                );
+              });
+            });
+
+            // Лёгкий перезвон между нотами
+            for (let step = 0; step < 36; step++) {
+              const at = start + beat * (step * 0.5 + 0.5);
+              const frequency = step % 2 === 0 ? 2637 : 3136;
+              bell(frequency, at, 0.12, 0.004);
+            }
+
+            setTimeout(() => musicBus.disconnect(), 13000);
+          }
+
+          if (audioContext.state === "suspended") {
+            audioContext.resume().then(scheduleMusic).catch(() => {});
+          } else {
+            scheduleMusic();
+          }
+        } catch (error) {
+          // Если браузер запретил звук, анимация всё равно сработает.
+        }
+      }
+
+      const clock = new THREE.Clock();
+      let partyStart = null;
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function easeOutBack(value) {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+
+        return 1 +
+          c3 * Math.pow(value - 1, 3) +
+          c1 * Math.pow(value - 1, 2);
+      }
+
+      function blinkPulse(phase, start, duration) {
+        const progress = (phase - start) / duration;
+
+        if (progress < 0 || progress > 1) {
+          return 0;
+        }
+
+        return Math.sin(Math.PI * progress);
+      }
+
+      button.addEventListener("click", () => {
+        partyStart = clock.elapsedTime;
+
+        // Возвращаем лапки в исходное положение для повторной анимации
+        leftArm.rotation.z = -0.82;
+        rightArm.rotation.z = 0.82;
+
+        mandarin.visible = false;
+        bottle.visible = false;
+        mandarin.scale.setScalar(0.01);
+        bottle.scale.setScalar(0.01);
+
+        button.setAttribute("aria-pressed", "true");
+        button.querySelector("span").textContent = "Ещё раз жмякни))";
+        announcement.textContent = "Сюрприз для тебя, Никуля! ✨";
+
+        burstConfetti();
+        playNewYearJingle();
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        const delta = Math.min(clock.getDelta(), 0.04);
+        const time = clock.elapsedTime;
+
+        // Падающие снежинки
+        const positions = snowGeometry.attributes.position.array;
+
+        for (let i = 0; i < snowCount; i++) {
+          const index = i * 3;
+
+          positions[index + 1] -= snowSpeeds[i] * delta;
+          positions[index] += Math.sin(time + i) * delta * 0.07;
+
+          if (positions[index + 1] < -0.15) {
+            positions[index + 1] = 6 + Math.random() * 1.2;
+            positions[index] = (Math.random() - 0.5) * 10;
+          }
+        }
+
+        snowGeometry.attributes.position.needsUpdate = true;
+
+        // Огоньки ёлки мягко мерцают
+        bulbMaterials.forEach((bulbMaterial, index) => {
+          bulbMaterial.emissiveIntensity =
+            0.85 + 0.7 * (0.5 + 0.5 * Math.sin(time * 3 + index));
+        });
+
+        treeStar.rotation.z = Math.sin(time * 1.5) * 0.08;
+        treeStar.scale.setScalar(1 + 0.045 * Math.sin(time * 2.2));
+
+        // Сердечки парят
+        floatingHearts.forEach(heart => {
+          heart.position.y =
+            heart.userData.baseY +
+            Math.sin(time * 1.35 + heart.userData.phase) * 0.13;
+
+          heart.rotation.z =
+            Math.sin(time * 0.9 + heart.userData.phase) * 0.12;
+        });
+
+        // Котик покачивает хвостом и шапочкой
+        cat.rotation.y = Math.sin(time * 0.65) * 0.035;
+        tailPivot.rotation.z = Math.sin(time * 2.7) * 0.18;
+        hat.rotation.z = -0.035 + Math.sin(time * 2.2) * 0.04;
+        hat.position.y = 0.018 * Math.sin(time * 2.4);
+
+        // Котик периодически моргает
+        const blinkPhase = (time + 0.2) % 4.4;
+        const blink = Math.max(
+          blinkPulse(blinkPhase, 1.5, 0.17),
+          blinkPulse(blinkPhase, 1.76, 0.16)
+        );
+        const eyeOpen = 1 - 0.94 * blink;
+
+        catEyePairs.forEach(({ eye, glints }) => {
+          eye.scale.y = eye.userData.openScaleY * eyeOpen;
+
+          glints.forEach(glint => {
+            glint.scale.y = glint.userData.openScaleY * eyeOpen;
+          });
+        });
+
+        if (partyStart === null) {
+          // Пока котик ждёт, он время от времени подпрыгивает
+          const idlePulse = Math.max(0, Math.sin(time * 1.35));
+          const idleHop = 0.14 * Math.pow(idlePulse, 12);
+
+          cat.position.y = 0.02 + idleHop;
+
+          // И слегка шевелит лапками
+          leftArm.rotation.z = -0.82 + 0.045 * Math.sin(time * 1.9);
+          rightArm.rotation.z =
+            0.82 + 0.045 * Math.sin(time * 1.9 + 1.1);
+        } else {
+          const partyTime = time - partyStart;
+
+          // Поднимает лапки, а потом весело ими машет
+          const armProgress = clamp(partyTime / 0.92, 0, 1);
+          const armEase = 1 - Math.pow(1 - armProgress, 3);
+          const wave = partyTime > 0.95
+            ? 0.095 * Math.sin((partyTime - 0.95) * 7)
+            : 0;
+
+          leftArm.rotation.z =
+            -0.82 + (-2.3 + 0.82) * armEase + wave;
+
+          rightArm.rotation.z =
+            0.82 + (2.3 - 0.82) * armEase - wave;
+
+          // Два праздничных прыжка
+          const firstHop = partyTime < 0.64
+            ? 0.27 * Math.sin(Math.PI * partyTime / 0.64)
+            : 0;
+
+          const secondProgress = clamp(
+            (partyTime - 0.82) / 0.43,
+            0,
+            1
+          );
+
+          const secondHop =
+            partyTime >= 0.82 && partyTime <= 1.25
+              ? 0.13 * Math.sin(Math.PI * secondProgress)
+              : 0;
+
+          cat.position.y = 0.02 + firstHop + secondHop;
+
+          // Достаёт мандарин и бутылочку
+          const mandarinProgress = clamp(
+            (partyTime - 0.22) / 0.46,
+            0,
+            1
+          );
+
+          const bottleProgress = clamp(
+            (partyTime - 0.34) / 0.46,
+            0,
+            1
+          );
+
+          mandarin.visible = partyTime > 0.22;
+          bottle.visible = partyTime > 0.34;
+
+          mandarin.scale.setScalar(
+            Math.max(0.01, easeOutBack(mandarinProgress))
+          );
+
+          bottle.scale.setScalar(
+            Math.max(0.01, easeOutBack(bottleProgress))
+          );
+
+          // Предметы остаются ровно в лапках
+          mandarin.rotation.z = -leftArm.rotation.z;
+          bottle.rotation.z = -rightArm.rotation.z;
+
+          // Шапочка подпрыгивает вместе с котиком
+          hat.rotation.z =
+            -0.035 + Math.sin(partyTime * 6) * 0.085;
+        }
+
+        // Конфетти разлетается и падает
+        for (const piece of confetti) {
+          if (piece.life <= 0) continue;
+
+          piece.life -= delta;
+          piece.velocity.y -= 2.1 * delta;
+          piece.mesh.position.addScaledVector(piece.velocity, delta);
+          piece.mesh.rotation.x += piece.spin.x * delta;
+          piece.mesh.rotation.y += piece.spin.y * delta;
+          piece.mesh.rotation.z += piece.spin.z * delta;
+
+          if (piece.life <= 0) {
+            piece.mesh.visible = false;
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      loading.remove();
+      animate();
+    })();
+  </script>
+</body>
+</html>
